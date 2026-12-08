@@ -913,6 +913,11 @@ end
             #-
             DisplayAs.HTML(MD())
             #-
+            struct LaTeX end
+            Base.show(io::IO, ::MIME"text/latex", ::LaTeX) =
+                print(io, Char(36), Char(36), " x + y ", Char(36), Char(36))
+            LaTeX()
+            #-
             struct Plain end
             Base.showable(::MIME, ::Plain) = false
             Base.showable(::MIME"text/plain", ::Plain) = true
@@ -951,6 +956,7 @@ end
         @test occursin(r"!\[\]\(inputfile-7\.svg\)", markdown) # image/svg+xml, fredrikekre/Literate.jl#182
         @test occursin("# MD", markdown) # text/markdown
         @test occursin("```@raw html\n<h1>MD</h1>\n```", markdown) # text/html
+        @test occursin(string(Char(36), Char(36), " x + y ", Char(36), Char(36)), markdown) # text/latex
         @test occursin("```\nPlain\n```", markdown) # text/plain, fredrikekre/Literate#187
         @test occursin("```\nhello, world\n```", markdown) # stdout/stderr
         @test occursin("```\n42\n```", markdown) # result over stdout/stderr

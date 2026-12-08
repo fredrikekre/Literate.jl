@@ -712,6 +712,12 @@ function execute_markdown!(
             write(io, '\n')
             return
         end
+        if Base.invokelatest(showable, MIME("text/latex"), r)
+            write(io, '\n')
+            Base.invokelatest(show, io, MIME("text/latex"), r)
+            write(io, '\n')
+            return
+        end
         # fallback to text/plain
         write(io, plain_fence.first)
         Base.invokelatest(show, io, "text/plain", r)

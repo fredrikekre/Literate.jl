@@ -60,8 +60,9 @@ x = 1//3
 `````
 
 In this example the output is just plain text. However, if the resulting value of the code
-block can be displayed as an image (image/png or image/jpeg), HTML (text/html) or markdown
-(text/markdown) Literate will include the richest representation of the output.
+block can be displayed as an image (image/png or image/jpeg), HTML (text/html), markdown
+(text/markdown), or LaTeX (text/latex), Literate will include the richest representation
+of the output. LaTeX output should include Markdown math delimiters such as `$$`.
 
 !!! note
     Since Documenter executes and captures results of `@example` block it is not necessary
